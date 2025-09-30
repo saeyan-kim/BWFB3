@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Biweekly<br>Finance<br>Briefing</title>
+    <style>
+        body {
+            background: #F5EBE1;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: #1E1928;
+        }
+        img.header-logo {
+            width: 320px;
+            display: block;
+            margin: 0 auto 20px auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .tab {
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+        .tab button {
+            background-color: #ffffff;
+            float: left;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            outline: none;
+            cursor: pointer;
+            padding: 16px 32px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #555055;
+            transition: 0.3s;
+            min-width: 180px;
+        }
+        .tab button:hover {
+            background-color: #F5EBE1;
+        }
+        .tab button.active {
+            background-color: #F54B1E;
+            color: white;
+        }
+        .tabcontent {
+            display: none;
+            padding: 30px;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .accordion {
+            background-color: white;
+            color: black;
+            cursor: pointer;
+            padding: 14px;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            font-size: 1.05em;
+            font-weight: bold;
+            border-bottom: 1px solid #ddd;
+        }
+        .accordion:hover {
+            background-color: #f1f1f1;
+        }
+        .brief {
+            font-size: 0.95em;
+            color: #555055;
+            margin: 4px 0 8px 0;
+            padding-left: 10px;
+        }
+        .panel {
+            padding: 0 18px 8px 18px;
+            background-color: white;
+            display: none;
+            overflow: hidden;
+            border-left: 3px solid #F54B1E;
+            margin-bottom: 10px;
+        }
+        a {
+            color: black;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        a:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+
+    
+    
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; margin-bottom: 40px; flex-wrap: wrap;">
+    <div style="flex-grow: 1;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEwMCIgaGVpZ2h0PSIyNTMiIHZpZXdCb3g9IjAgMCAxMTAwIDI1MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik0xMDUyLjYzIDE2OS41N0MxMDU4Ljc3IDE2Ny4wMjMgMTA2My41OCAxNjMuMjc0IDEwNjcuMDUgMTU4LjMzQzEwNzAuNSAxNTMuMzkzIDEwNzIuMjMgMTQ3LjM1IDEwNzIuMjMgMTQwLjIwMVYxMzguOTI0QzEwNzIuMjMgMTM2Ljg4MiAxMDcxLjU5IDEzNS4zMDUgMTA3MC4yOCAxMzQuMjA2QzEwNjguOTggMTMzLjA5MyAxMDY3LjA1IDEzMi43MTcgMTA2NC40NCAxMzMuMDUyTDEwMzMuMyAxMzcuMTQyQzEwMjUuNTEgMTM4LjE2NiAxMDE5LjM3IDE0MC4yMTUgMTAxNC44NyAxNDMuMjc0QzEwMTAuMzYgMTQ2LjMzMyAxMDA4LjEyIDE1MC43NjQgMTAwOC4xMiAxNTYuNTU1QzEwMDguMTIgMTYyLjAwNCAxMDEwLjE1IDE2Ni4xNjkgMTAxNC4yMSAxNjkuMDcxQzEwMTguMjggMTcxLjk2NiAxMDI0LjIgMTczLjQwNyAxMDMyIDE3My40MDdDMTAzOS44IDE3My40MDcgMTA0Ni40OSAxNzIuMTMgMTA1Mi42MyAxNjkuNTgzVjE2OS41N1pNOTkzLjIwNCAxODQuODg2Qzk4NC42MzIgMTc4LjA3OCA5ODAuMzU1IDE2OS4wNTEgOTgwLjM1NSAxNTcuODI1Qzk4MC4zNTUgMTQ2LjU5MiA5ODQuNzY4IDEzNy4xNzYgOTkzLjYwMSAxMzAuMTE1QzEwMDIuNDIgMTIzLjA1NSAxMDE0LjE4IDExOC41ODIgMTAyOC45IDExNi43MDRMMTA2NS40OSAxMTIuNjE0QzEwNjcuOTEgMTEyLjI3MyAxMDY5LjY4IDExMS41NTYgMTA3MC44MiAxMTAuNDVDMTA3MS45NCAxMDkuMzM3IDEwNzIuNTEgMTA3LjkzNyAxMDcyLjUxIDEwNi4yMzdDMTA3Mi41MSAxMDEuNjM0IDEwNzEuNDcgOTcuNzY5MyAxMDY5LjM4IDk0LjYyMTRDMTA2Ny4zMSA5MS40NjY3IDEwNjQuNCA4OS4wMDE3IDEwNjAuNjkgODcuMjA1OEMxMDU2Ljk2IDg1LjQxNjggMTA1Mi42NyA4NC41MjkxIDEwNDcuODQgODQuNTI5MUgxMDM1LjM5QzEwMjguMTIgODQuNTI5MSAxMDIyLjA2IDg2LjQwNjkgMTAxNy4yMiA5MC4xNDg5QzEwMTIuMzcgOTMuODk3NiAxMDA5Ljc3IDk5LjE3NiAxMDA5LjQzIDEwNS45ODRIOTgxLjE0MUM5ODEuNjYgOTcuMTQxMSA5ODQuNDIgODkuMzkwOSA5ODkuNDQxIDgyLjc0NjlDOTk0LjQ2MSA3Ni4xMDk3IDEwMDEuMDMgNzEuMDQzMSAxMDA5LjE3IDY3LjU1MzhDMTAxNy4zIDY0LjA2NDUgMTAyNi4xMyA2Mi4zMDk2IDEwMzUuNjMgNjIuMzA5NkgxMDQ3LjgzQzEwNTcuODYgNjIuMzA5NiAxMDY2Ljc3IDY0LjI2OTMgMTA3NC41NiA2OC4xODJDMTA4Mi4zNSA3Mi4xMDE1IDEwODguNTQgNzcuNTkxNSAxMDkzLjExIDg0LjY1ODhDMTA5Ny43IDkxLjcyNjIgMTEwMCA5OS45NDc2IDExMDAgMTA5LjMwOUwxMDk5Ljk0IDE5My4wOEgxMDc3LjM5TDEwNzcuNDEgMTgyLjc1NUMxMDc3LjQxIDE4MS43NzkgMTA3Ny4xNiAxODAuNzg5IDEwNzYuNTggMTc5Ljk5N0MxMDc1LjkzIDE3OS4xMjkgMTA3NS4wNyAxNzguNjM4IDEwNzQuMDQgMTc4LjUyMkMxMDcyLjQ4IDE3OC4zNTEgMTA3MC44NCAxNzkuMTIzIDEwNjkuMSAxODAuODE2QzEwNjQuNzggMTg0LjkwNiAxMDU4Ljk5IDE4OC4zMDcgMTA1MS43MyAxOTEuMDM4QzEwNDQuNDYgMTkzLjc1NiAxMDM2LjU5IDE5NS4xMjggMTAyOC4xIDE5NS4xMjhDMTAxMy40IDE5NS4xMjggMTAwMS43NiAxOTEuNzI4IDk5My4yMDQgMTg0LjkwNlYxODQuODg2WiIgZmlsbD0iI0Y1NEIxRSIvPg0KPHBhdGggZD0iTTg4MS43NjQgMTQuMjk0OUg5MDkuMDE5VjE5My4wNjlIODgxLjc2NFYxNC4yOTQ5WiIgZmlsbD0iI0Y1NEIxRSIvPg0KPHBhdGggZD0iTTk2Mi43MjcgNDEuMTFIOTMyLjYxNlYxNC4yOTQ5SDk2Mi43MjdWNDEuMTFaTTk2MS40MzYgNjQuMzYwNlYyMDguOTFDOTYxLjQzNiAyMjAuODMzIDk1OC41ODEgMjI5Ljg0NiA5NTIuODcgMjM1Ljk5MkM5NDcuMTYgMjQyLjExNyA5MzkuMDMxIDI0NS4xNzYgOTI4LjQ3IDI0NS4xNzZIOTA0Ljg1NVYyMjIuNDUxSDkyMC4xN0M5MjUuMDE0IDIyMi40NTEgOTI4LjUxMSAyMjEuMDkyIDkzMC42NzYgMjE4LjM2MUM5MzIuODQyIDIxNS42MyA5MzMuOTE0IDIxMS40NjQgOTMzLjkxNCAyMDUuODQ1VjY0LjM2MDZIOTYxLjQzNloiIGZpbGw9IiNGNTRCMUUiLz4NCjxwYXRoIGQ9Ik04MTcuNzQ3IDE2Ni4yNkM4MjMuMDIgMTYyLjUxOCA4MjcuMTczIDE1Ny4zNjMgODMwLjIwNiAxNTAuODE0QzgzMy4yMzIgMTQ0LjI2NiA4MzQuNzQ5IDEzNi44OTEgODM0Ljc0OSAxMjguNzI0QzgzNC43NDkgMTIwLjU1OCA4MzMuMjMyIDExMy4yMzggODMwLjIwNiAxMDYuNzU3QzgyNy4xNzMgMTAwLjI5MSA4MjMuMDIgOTUuMTM1NSA4MTcuNzQ3IDkxLjMxMTZDODEyLjQ2NiA4Ny40ODA5IDgwNi42MzMgODUuNTYyMSA4MDAuMjI1IDg1LjU2MjFINzkwLjEwOUM3ODMuNzA4IDg1LjU2MjEgNzc3Ljg2MSA4Ny40Mzk5IDc3Mi41ODcgOTEuMTgxOUM3NjcuMzA3IDk0LjkzMDcgNzYzLjE2MSAxMDAuMDM4IDc2MC4xMzQgMTA2LjUwNUM3NTcuMTAxIDExMi45NzggNzU1LjU5MiAxMjAuMzg3IDc1NS41OTIgMTI4LjcyNEM3NTUuNTkyIDEzNy4wNjIgNzU3LjEwMSAxNDQuNDcxIDc2MC4xMzQgMTUwLjk0NEM3NjMuMTYxIDE1Ny40MSA3NjcuMzA3IDE2Mi41MTggNzcyLjU4NyAxNjYuMjc0Qzc3Ny44NjEgMTcwLjAyMiA3ODMuNzA4IDE3MS44OTMgNzkwLjEwOSAxNzEuODkzSDgwMC4yMjVDODA2LjYzMyAxNzEuODkzIDgxMi40NjYgMTcwLjAyMiA4MTcuNzQ3IDE2Ni4yNzRWMTY2LjI2Wk03NTguMTgxIDE4Ni41NjFDNzQ4LjY1OCAxODAuODU5IDc0MS4xNzkgMTcyLjkzOCA3MzUuNzM0IDE2Mi44MTJDNzMwLjI4MyAxNTIuNjg1IDcyNy41NTEgMTQxLjMxNiA3MjcuNTUxIDEyOC43MTdDNzI3LjU1MSAxMTYuMTE5IDczMC4yNzYgMTA0Ljc1IDczNS43MzQgOTQuNjE2NkM3NDEuMTc5IDg0LjQ5MDEgNzQ4LjY3MiA3Ni41NjkyIDc1OC4xODEgNzAuODc0M0M3NjcuNjg5IDY1LjE3MjYgNzc4LjI1IDYyLjMxMTUgNzg5Ljg0MiA2Mi4zMTE1SDgwMC40ODVDODEyLjA3NyA2Mi4zMTE1IDgyMi42MjQgNjUuMTU5IDgzMi4xNDYgNzAuODc0M0M4NDEuNjU1IDc2LjU4MjggODQ5LjE0OSA4NC40OTAxIDg1NC41OTMgOTQuNjE2NkM4NjAuMDM3IDEwNC43NSA4NjIuNzc2IDExNi4xMTkgODYyLjc3NiAxMjguNzE3Qzg2Mi43NzYgMTQxLjMxNiA4NjAuMDkyIDE1Mi42ODUgODU0LjcyMyAxNjIuODEyQzg0OS4zNiAxNzIuOTM4IDg0MS44OCAxODAuODU5IDgzMi4yNzYgMTg2LjU2MUM4MjIuNjcyIDE5Mi4yNjkgODEyLjA3NyAxOTUuMTE3IDgwMC40ODUgMTk1LjExN0g3ODkuODQyQzc3OC4yNSAxOTUuMTE3IDc2Ny42ODkgMTkyLjI2OSA3NTguMTgxIDE4Ni41NjFaIiBmaWxsPSIjRjU0QjFFIi8+DQo8cGF0aCBkPSJNNjExLjkzMiA2NC4zNTIyVjcxLjUwMTVDNjExLjkzMiA3NC4yMzI5IDYxMi44MzQgNzUuOTc0MSA2MTQuNjU4IDc2LjczODlDNjE2LjQ3NSA3Ny41MTA1IDYxOC44NTIgNzYuNjk3OSA2MjEuNzg5IDc0LjMwOEM2MjUuNTg3IDcwLjcyOTkgNjMwLjA4OSA2Ny44NDE1IDYzNS4yOCA2NS42MjkxQzY0MC40NzkgNjMuNDIzNiA2NDUuOTIzIDYyLjMxMDUgNjUxLjYzNCA2Mi4zMTA1SDY2My44MjdDNjcyLjEyNyA2Mi4zMTA1IDY3OS44MzIgNjQuNDQxIDY4Ni45MjIgNjguNzAxOUM2OTQuMDIgNzIuOTYyOCA2OTkuNTk0IDc4LjgyODQgNzAzLjY1OCA4Ni4zMTkxQzcwNy43MjMgOTMuODE2NyA3MDkuNzU4IDEwMi4xNjEgNzA5Ljc1OCAxMTEuMzQ1VjE5My4wNjdINjgyLjUwM1YxMTYuMTkzQzY4Mi41MDMgMTEwLjU4IDY4MS40MTcgMTA1LjUyMSA2NzkuMjY1IDEwMUM2NzcuMSA5Ni40ODY2IDY3NC4wMzIgOTIuOTA4NSA2NzAuMDUgOTAuMjcyN0M2NjYuMDYxIDg3LjYzMDIgNjYxLjU3MyA4Ni4zMTIzIDY1Ni41NTIgODYuMzEyM0g2NDUuMzk3QzYzOC45OTYgODYuMzEyMyA2MzMuMjM4IDg4LjAxMjYgNjI4LjEyOCA5MS40MTk5QzYyMy4wMzMgOTQuODI3MyA2MTkuMDQzIDk5LjQ3MDYgNjE2LjE4OCAxMDUuMzM2QzYxMy4zMzMgMTExLjIxNSA2MTEuOTEyIDExNy40NjMgNjExLjkxMiAxMjQuMTA3VjE5My4wNkg1ODQuNjU2VjY0LjM1MjJINjExLjkzMloiIGZpbGw9IiNGNTRCMUUiLz4NCjxwYXRoIGQ9Ik01MTQuMTgzIDE2OS4zNTNDNTIwLjMxNyAxNjYuODA2IDUyNS4xMjYgMTYzLjA1NyA1MjguNTg5IDE1OC4xMTNDNTMyLjA0NiAxNTMuMTc2IDUzMy43ODEgMTQ3LjEzMyA1MzMuNzgxIDEzOS45ODRWMTM4LjcwN0M1MzMuNzgxIDEzNi42NjUgNTMzLjEzMiAxMzUuMDg4IDUzMS44MzQgMTMzLjk4OUM1MzAuNTI5IDEzMi44NzYgNTI4LjU4OSAxMzIuNSA1MjUuOTg2IDEzMi44MzVMNDk0Ljg0NCAxMzYuOTI1QzQ4Ny4wNjQgMTM3Ljk0OSA0ODAuOTE2IDEzOS45OTggNDc2LjQxNCAxNDMuMDU3QzQ3MS45MTMgMTQ2LjExNiA0NjkuNjY1IDE1MC41NDggNDY5LjY2NSAxNTYuMzM4QzQ2OS42NjUgMTYxLjc4NyA0NzEuNjk0IDE2NS45NTIgNDc1Ljc1OCAxNjguODU0QzQ3OS44MyAxNzEuNzUgNDg1Ljc1MiAxNzMuMTkgNDkzLjU0NiAxNzMuMTlDNTAxLjM0IDE3My4xOSA1MDguMDM1IDE3MS45MTQgNTE0LjE4MyAxNjkuMzY3VjE2OS4zNTNaTTQ1NC43NDYgMTg0LjY2OUM0NDYuMTggMTc3Ljg2MSA0NDEuOTA0IDE2OC44MzQgNDQxLjkwNCAxNTcuNjA4QzQ0MS45MDQgMTQ2LjM3NSA0NDYuMzEgMTM2Ljk1OSA0NTUuMTQzIDEyOS44OTlDNDYzLjk2MSAxMjIuODM4IDQ3NS43MzEgMTE4LjM2NSA0OTAuNDQ1IDExNi40ODhMNTI3LjAzOCAxMTIuMzk3QzUyOS40NTcgMTEyLjA1NiA1MzEuMjMzIDExMS4zMzkgNTMyLjM2IDExMC4yMzNDNTMzLjQ4NyAxMDkuMTIgNTM0LjA0NyAxMDcuNzIgNTM0LjA0NyAxMDYuMDJDNTM0LjA0NyAxMDEuNDE3IDUzMy4wMDkgOTcuNTUyNSA1MzAuOTI1IDk0LjQwNDZDNTI4Ljg1NSA5MS4yNDk5IDUyNS45NTIgODguNzg0OSA1MjIuMjI5IDg2Ljk4OUM1MTguNTEzIDg1LjIgNTE0LjIyNCA4NC4zMTIzIDUwOS4zODcgODQuMzEyM0g0OTYuOTI4QzQ4OS42NTkgODQuMzEyMyA0ODMuNjA3IDg2LjE5MDEgNDc4Ljc1NyA4OS45MzIxQzQ3My45MTQgOTMuNjgwOCA0NzEuMzE4IDk4Ljk1OTIgNDcwLjk3NyAxMDUuNzY3SDQ0Mi42ODNDNDQzLjIwMiA5Ni45MjQzIDQ0NS45NjkgODkuMTc0MSA0NTAuOTg5IDgyLjUzMDFDNDU2LjAxIDc1Ljg5MjkgNDYyLjU4MiA3MC44MjYzIDQ3MC43MSA2Ny4zMzdDNDc4LjgzOSA2My44NDc3IDQ4Ny42NzIgNjIuMDkyOCA0OTcuMTggNjIuMDkyOEg1MDkuMzc0QzUxOS40MDggNjIuMDkyOCA1MjguMzMgNjQuMDUyNSA1MzYuMTEgNjcuOTY1MkM1NDMuODk3IDcxLjg4NDcgNTUwLjA4NiA3Ny4zNzQ3IDU1NC42NjMgODQuNDQyQzU1OS4yNDYgOTEuNTA5NCA1NjEuNTQyIDk5LjczMDggNTYxLjU0MiAxMDkuMDkyTDU2MS40ODcgMTkyLjg2M0g1MzguOTM4TDUzOC45NTggMTgyLjUzOEM1MzguOTU4IDE4MS41NjIgNTM4LjcxMyAxODAuNTcyIDUzOC4xMjUgMTc5Ljc4QzUzNy40NzYgMTc4LjkxMyA1MzYuNjE1IDE3OC40MjEgNTM1LjU4NCAxNzguMzA1QzUzNC4wMjcgMTc4LjEzNCA1MzIuMzggMTc4LjkwNiA1MzAuNjUyIDE4MC41OTlDNTI2LjMyOCAxODQuNjg5IDUyMC41MzUgMTg4LjA5IDUxMy4yNjcgMTkwLjgyMUM1MDUuOTk5IDE5My41MzkgNDk4LjEzIDE5NC45MTIgNDg5LjY1MyAxOTQuOTEyQzQ3NC45MzkgMTk0LjkxMiA0NjMuMzA2IDE5MS41MTEgNDU0Ljc0NiAxODQuNjg5VjE4NC42NjlaIiBmaWxsPSIjRjU0QjFFIi8+DQo8cGF0aCBkPSJNMzUwLjQ3NCAyMTcuNzJDMzU0LjAxOSAyMTQuNTcyIDM1Ni41NzQgMjEwLjg1NyAzNTguMTM4IDIwNi42MUMzNTkuNjg5IDIwMi4zNDkgMzYwLjQ3NCAxOTguNTI1IDM2MC40NzQgMTk1LjEyNUMzNjAuNDc0IDE5Mi4yMjkgMzYwLjIzNSAxODkuNDQ0IDM1OS4xNyAxODYuNTYyQzM1MS4yMTIgMTY0LjkxNiAzMDkuMzM4IDY0LjM1NDUgMzA5LjMzOCA2NC4zNTQ1SDMzOC40MUMzMzguNDEgNjQuMzU0NSAzNzEuNjIzIDE0Ny4xNjkgMzcyLjQxNSAxNDkuMTQ5QzM3My4yMDcgMTUxLjEyOSAzNzQuNDc4IDE1Mi45OCAzNzYuMjg4IDE1Mi45OEMzNzguMDk4IDE1Mi45OCAzNzkuMzIxIDE1MS42OTYgMzgwLjE5NSAxNDkuMTQ5TDQxMi44OTUgNjQuMzU0NUg0NDEuNzAxTDM4MC45NjcgMjE0LjAxOUMzNzYuODE0IDIyNC43NDYgMzcxLjQwNCAyMzIuNjE5IDM2NC43NTEgMjM3LjY0NUMzNTguMDg0IDI0Mi42NjQgMzQ5LjgyNSAyNDUuMTc3IDMzOS45NjggMjQ1LjE3N0gzMjIuODM2VjIyMi40NTJIMzM3LjExM0MzNDIuNDc1IDIyMi40NTIgMzQ2LjkyOSAyMjAuODY4IDM1MC40NzQgMjE3LjczM1YyMTcuNzJaIiBmaWxsPSIjRjU0QjFFIi8+DQo8cGF0aCBkPSJNMjA2LjU1MiA1MS4xODUyQzIxNS42MTcgNTQuMTY5MiAyMjQuMTI4IDU3LjU4MzMgMjMxLjk2MyA2MS4zOTM2QzIzMy44NjIgNjIuMzE1NCAyMzQuNDkgNjAuODIgMjM0LjA2NyA1OS41NDMxQzIzMS4yMjUgNTAuOTM5MyAyMjcuODY0IDQyLjcwNDMgMjI0LjA0NiAzNC45MTMxQzIyMS4wNTQgMjguODIyMiAyMTYuMTM2IDIzLjkwNTggMjEwLjA0MiAyMC45MjE4QzIwMi4yNDggMTcuMDk3OSAxOTQuMDEgMTMuNzM4MyAxODUuNDAzIDEwLjg5NzdDMTg0LjEyNiAxMC40NzQ0IDE4Mi41ODkgMTAuOTkzMyAxODMuNTUyIDEzLjAwMDlDMTg3LjMzNiAyMC44NDY3IDE5MC43NzkgMjkuMzQxMiAxOTMuNzY0IDM4LjQwMjRDMTk1Ljc1OSA0NC40NTI0IDIwMC41IDQ5LjE5MTMgMjA2LjU1MiA1MS4xODUyWiIgZmlsbD0iI0Y1NEIxRSIvPg0KPHBhdGggZD0iTTEzNy41ODIgMjAzLjIzM0MxMjguMjAzIDIwMy43NDUgMTI1Ljk5NyAxOTguNDI2IDEyNi4xNTQgMTkyLjA5NkMxMjYuNDc1IDE3OS4zMTMgMTI2LjcgMTY1Ljc3OSAxMjYuODE2IDE1MS42OTlDMTI2Ljg3MSAxNDQuOTA1IDEyOS45MzggMTM5LjQzNSAxMzkuMTY3IDEzOS4zNTRDMTU0LjM4NiAxMzkuMjMxIDE2OC45NyAxMzguOTc4IDE4Mi42NTMgMTM4LjYxNkMxODcuMzExIDEzOC40OTMgMTkxLjE1NyAxNDAuNjcxIDE5MC44NyAxNDcuMDE1QzE5MC40MDYgMTU3LjM4NyAxODkuNTExIDE2Ny40ODYgMTg4LjI1NCAxNzcuMjI0QzE4Ny41MyAxODIuODY0IDE5MC4wNjQgMTg2Ljg5MyAxOTcuMDQ2IDE4NS41MTNDMjA5LjEyOSAxODMuMTM3IDIyMi4yODYgMTc5LjYxNCAyMzIuMjggMTc2LjE0NUMyMzcuNTE5IDE3NC4zMjIgMjQxLjMyNCAxNjkuNzYgMjQyLjE4NCAxNjQuMjg0QzI0NC4wMDEgMTUyLjgxMiAyNDQuOTU4IDE0MC44OTcgMjQ0Ljk1MSAxMjguNzIyQzI0NC45NTEgMTIzLjMyNyAyNDIuMTE2IDEyMS40MjkgMjM4LjI1IDEyMS4xODNDMjMwLjI0NCAxMjAuNjc4IDIyMS40MzkgMTIwLjIyIDIxMS45NzEgMTE5LjgyNEMyMDYuMzI5IDExOS41ODUgMjAxLjkyMyAxMTcuNTIzIDIwMS40ODYgMTA5LjQ1OUMyMDAuNTc3IDkyLjU3MjMgMTk4LjM3OCA3Ni40MzY4IDE5NS4xNjcgNjEuMzkzOUMxOTMuOTI0IDU1LjU3NjIgMTg5LjQxNSA1MS4wMzUzIDE4My41OTUgNDkuNzc4OUMxNjkuMTk2IDQ2LjY1ODMgMTUyLjE4IDQ0LjM1NzEgMTM2LjE2MSA0My40ODk5QzEzMC4xMTYgNDMuMTYyMiAxMjUuNDAyIDM5LjkzMjMgMTI1LjA1NCAzMi4yMzY4QzEyNC42NDQgMjMuMDUyNiAxMjQuMjA3IDE0LjQ5NjYgMTIzLjcyOSA2LjcwNTQ2QzEyMy41MTcgMy4zMTE3NiAxMjAuOTIxIDAgMTE2LjE4MSAwQzk4LjI0MjYgMCA4MC45Mzk4IDIuMDc1ODMgNjQuNjg5IDUuODk5NzJDNTguNDE4MiA3LjM4MTQ3IDUzLjI0NzEgMTEuNzU4NSA1MC43MjY1IDE3LjY4NTVDNDcuMTgxMiAyNi4wNDM0IDQ0LjAyNTMgMzUuMDg0MiA0MS4zMTM0IDQ0LjcwNTRDNDAuMDYzNCA0OS4xNTA3IDM2LjYwMDEgNTIuNjI2MyAzMi4xNTMxIDUzLjg3NTlDMjUuOTk4NSA1NS42MDM1IDIwLjA4MjkgNTcuNTIyMiAxNC40MjY4IDU5LjU5ODFDOS44ODQyNCA2MS4yNzEgNi40Njg3NiA2NS4xMDE3IDUuMjg3MDEgNjkuNzkyOEMzLjExNDc3IDc4LjQ1MTIgMS40NDgwMSA4Ni42MTggMC4wNTQ0OTk3IDk3Ljk3MzVDLTAuNDc4MzE1IDEwMi4zNzEgMi45ODQ5OCAxMDQuNTE1IDYuNTM3MDcgMTAzLjk2MkMxNC41NzAzIDEwMi43MTIgMjIuMzQzOSAxMDEuNzAyIDMxLjUzODQgMTAwLjcxOUMzNy42MTExIDEwMC4wNzcgNDIuNDQ3NCA5NS4yOSA0My4wNzU4IDg5LjIxMjdDNDMuNzM4NCA4Mi43NTk5IDQ0LjU2NSA3Ni40NTA1IDQ1LjU0MTggNzAuMzA1QzQ2LjUzOTEgNjQuMDI5NyA1MS40NTA2IDU5LjEwNjQgNTcuNzM1MSA1OC4xMDk1QzY5LjE3NjkgNTYuMyA4MS4xODU3IDU0Ljk2ODQgOTMuNjI0OSA1NC4yODU2QzEwMy43MDEgNTMuNzMyNSAxMDYuMzUxIDU5LjUxNjEgMTA2LjE4IDY2LjQ2MDZDMTA1Ljg3MyA3OC45ODM4IDEwNS42NjEgOTIuMjI0IDEwNS41NDUgMTA1Ljk3NkMxMDUuNDkgMTEyLjY0MSAxMDIuNTg3IDExOC4wMTUgOTMuNDIgMTE4LjA5Qzc1LjcxNDEgMTE4LjI0IDU4Ljg1NTMgMTE4LjU1NCA0My4yODA4IDExOS4wMTJDMzYuMDMzMSAxMTkuMjIzIDMwLjIzMzYgMTIyLjMwMyAzMC4zNDI5IDEzMi40M0MzMC41NDc5IDE1MS4wODUgMzIuMjg5OCAxNjguODQ1IDM1LjAwODUgMTg0LjYzOUMzNS44ODI4IDE4OS43MiAzNC40MjEgMTk0LjggMjYuMjMwNyAxOTIuNjlDMjAuNzM4NiAxOTEuMjE1IDE1LjQzNzggMTg5LjU5NyAxMC4zMTQ2IDE4Ny44NTVDNi41OTE3MiAxODYuNTg1IDUuNjgzMiAxODkuMjA3IDYuMzMyMTUgMTkxLjYxMUM5LjU0MjY5IDIwMy40NjUgMTMuNjM0NCAyMTQuNjc3IDE4LjQ5MTIgMjI1LjA3QzIwLjU0MDUgMjI5LjQ2MSAyNC4xNDczIDIzMi45NDMgMjguNjAxIDIzNC44NDhDMzYuNDA4OCAyMzguMTk0IDQ0LjYyNjUgMjQxLjA3NiA1My4xNzg4IDI0My41MTRDNTguOTY0NiAyNDUuMTU5IDU5LjQ1NjUgMjQxLjMwMSA1OC4yODg0IDIzOC4wODVDNTUuODI5MiAyMzEuMjkxIDUzLjU2ODIgMjI0LjA2NiA1MS42MDc3IDIxNi40NDZDNTAuNTg5OSAyMTIuNDcyIDUxLjM0MTMgMjA4LjIxOCA1OC4wNzY2IDIwOS40ODhDNzAuMjYzIDIxMS43ODkgODYuNTIwNyAyMTMuNTEgOTcuNTUyNyAyMTQuMDQyQzEwMy4yNyAyMTQuMzE1IDEwNi45NTIgMjE2LjEzOSAxMDcuMjI1IDIyMy4xNzlDMTA3LjUyNiAyMzAuNzc5IDEwNy44ODggMjM3Ljk0OCAxMDguMjcgMjQ0LjYzM0MxMDguNTEgMjQ4Ljc5OSAxMTAuMTYzIDI1Mi4wODMgMTE2LjE4OCAyNTIuMDgzQzEyOS4zNDQgMjUyLjA4MyAxNDIuMTM4IDI1MS4wMTggMTU0LjQ0MSAyNDkuMDA0QzE1OS41NzEgMjQ4LjE3MSAxNjMuNzc5IDI0NC40OSAxNjUuMzU3IDIzOS41MzNDMTY4LjM2MiAyMzAuMDYyIDE3MC45OTIgMjE5LjcwMyAxNzMuMTg1IDIwOC42MzRDMTc0LjA4IDIwNC4xIDE3My4wODkgMTk5LjY2OSAxNjUuNjc4IDIwMC42NDVDMTU2LjU5OSAyMDEuODQgMTQ2Ljk2MSAyMDIuNzIxIDEzNy41ODIgMjAzLjIzM1oiIGZpbGw9IiNGNTRCMUUiLz4NCjwvc3ZnPg0K" alt="Yanolja Logo" style="height: 36px; margin-bottom: 16px;">
+        <div style="font-size:2.4em; border-left: 8px solid #FF4F6E; padding-left: 16px; color: #333; line-height: 1.2; font-weight: bold;">
+            Biweekly Finance Briefing
+        </div>
+    </div>
+    <div style="font-size: 0.95em; color: #555; text-align: right; min-width: 120px; margin-bottom: 6px; font-family: Georgia, serif;">
+        October 1, 2025
+    </div>
+</div>
+
+    
+
+<div class="tab">
+<button class="tablinks" onclick="openTab(event, 'GAAP')">GAAP</button>
+<button class="tablinks" onclick="openTab(event, 'GAAS')">GAAS</button>
+<button class="tablinks" onclick="openTab(event, 'Tax')">Tax</button>
+<button class="tablinks" onclick="openTab(event, 'D&C')">D&C</button>
+<button class="tablinks" onclick="openTab(event, 'YIFRS')">YIFRS</button>
+<button class="tablinks" onclick="openTab(event, 'Notice')">Notice</button>
+</div>
+
+<div id="GAAP" class="tabcontent">
+<h2>GAAP</h2>
+
+
+<button class="accordion">상장법인 자기주식(자사주) 공시 의무 강화 추진</button>
+<div class="brief">금융위원회는 상장법인의 자기주식 보유 공시 의무 대상을 발행주식총수의 1% 이상 보유 기업으로 확대하고 공시 횟수도 연 2회로 늘리는 한편, 반복적인 공시 위반에 대한 처벌을 강화하는 내용의 자본시장법 하위법령 개정안을 입법예고했습니다.</div>
+<div class="panel">
+<p>금융위원회는 상장법인의 자기주식 관련 공시 제도를 강화하는 자본시장법 시행령 등 개정안을 입법예고했습니다. 이번 개정안에 따라 자기주식 보유 현황 및 처리 계획 공시 의무가 기존 '발행주식총수의 5% 이상' 보유 기업에서 '1% 이상'으로 확대되고, 공시 횟수도 사업보고서 외에 반기보고서를 포함하여 연 2회로 늘어납니다. 또한, 기존에 공시했던 처리 계획과 실제 이행 현황을 비교하여 공시하도록 하고, 반복적으로 공시 의무를 위반하는 기업은 가중처벌할 수 있는 근거를 마련했습니다. 금융위는 이번 제도 개선을 통해 기업이 자기주식을 주주가치 제고 목적으로 활용하도록 유도하고 시장의 감시 기능을 강화할 것으로 기대하고 있습니다.</p>
+<a href="https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=203514&menuNo=200218&cl1Cd=&sdate=&edate=&searchCnd=1&searchWrd=&pageIndex=1" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">주가수익스왑(PRS) 회계 처리 기준 논의 재개</button>
+<div class="brief">주가수익스왑(PRS)이 기업의 새로운 자금 조달 방식으로 떠오르면서, 금융당국이 PRS를 자본으로 인정할지 부채로 분류할지에 대한 논의를 재개할 전망입니다.</div>
+<div class="panel">
+<p>주가수익스왑(Price Return Swap, PRS)은 특정 주식의 가격 변동에 따른 수익과 손실을 교환하는 파생금융상품 계약입니다. 이 계약을 통해 투자자는 실제로 해당 주식을 소유하지 않고도 그 주식의 가격 등락에 따른 투자 효과를 얻을 수 있습니다. 최근 SK온, LG화학 등 대기업들이 PRS을 통해 대규모 자금을 조달하면서 자본시장의 주요 키워드로 떠올랐습니다. 현재 PRS는 회계상 자본으로 분류되어 부채 비율을 낮춰야 하는 기업들에게 매력적인 자금 조달 수단이 되고 있습니다. 이에 금융위원회와 한국회계기준원은 PRS의 회계 처리 기준을 명확히 하기 위한 논의를 진행해왔으며, 최근 인사가 마무리됨에 따라 논의가 다시 본격화될 전망입니다.</p>
+<a href="https://biz.chosun.com/stock/market_trend/2025/09/22/OLW2OBAIXNASZBSBUOZLY4I5UI/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">비영리 부문을 포함한 회계기본법 제정 논의</button>
+<div class="brief">'2025 회계현안 심포지엄'에서는 한국의 낮은 회계 투명성 순위를 지적하며, 비영리 부문을 포함한 사회 전반의 회계 투명성 강화를 위해 통일된 회계 제도를 마련하고 회계기본법을 제정해야 한다는 논의가 이루어졌습니다.</div>
+<div class="panel">
+<p>지난 18일, '2025 회계현안 심포지엄'이 성공적으로 개최되었습니다. 이번 심포지엄은 한국 회계 제도의 문제점을 진단하고 사회 전반의 투명성을 높이기 위한 회계기본법 제정의 필요성을 논의하기 위해 마련되었습니다. 김영수 조선비즈 대표는 개회사에서 한국의 회계 투명성 순위가 세계 69개국 중 60위로 급락했다고 지적하며, 특히 비영리 부문의 통일된 회계 체계 정립이 시급하다고 강조했습니다. 최운열 한국공인회계사회 회장 역시 비영리 부문의 관리 사각지대를 언급하며, 영리와 비영리 부문 모두에 일관된 회계 정책을 적용할 수 있는 제도적 기반 마련의 중요성을 역설했습니다.</p>
+<a href="https://biz.chosun.com/stock/stock_general/2025/09/18/UOHOXT3CERHOVIJBZIDEV5ONKQ/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+</div>
+
+
+</div>
+
+
+<div id="GAAS" class="tabcontent">
+<h2>GAAS</h2>
+
+
+<button class="accordion">사업보고서 등에 대한 조사 감리결과 조치</button>
+<div class="brief">금융위원회는 회계처리 기준을 위반하여 재무제표를 허위로 작성·공시하고 외부감사를 방해한 (주)STX와 STX마린서비스(주) 및 관련 임원들에게 과징금 부과, 감사인 지정, 검찰 고발 등의 제재를 의결했습니다.</div>
+<div class="panel">
+<p>금융위원회는 회계처리 기준을 위반한 (주)STX와 STX마린서비스(주)에 각각 20.1억 원과 12.1억 원의 과징금을 부과했습니다. (주)STX는 해외 소송 관련 종속회사의 충당부채를 재무제표에 반영하지 않고 감사인에게 관련 자료를 숨기는 등 외부감사를 방해한 사실이 적발되었습니다. 자회사인 STX마린서비스(주) 역시 해외 소송 관련 부채를 공시하지 않고 감사 자료를 허위로 제출한 사실이 드러났습니다. 이에 금융위는 과징금 부과 외에도 양사에 감사인 지정 3년 조치를 내리고, 관련 대표이사 등 개인에게도 과징금 부과, 해임 권고, 검찰 고발 등의 엄중한 조치를 취했습니다.</p>
+<a href="https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=202313&menuNo=200218&cl1Cd=&sdate=&edate=&searchCnd=1&searchWrd=&pageIndex=4" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">지정감사 유예, 상장사 외면에 흥행 참패</button>
+<div class="brief">윤석열 정부의 밸류업 정책 일환으로 도입된 '지정감사 유예' 인센티브가, 감사위원회 설치 등 까다로운 신청 요건과 사후 관리 부담으로 인해 상장사들의 외면을 받으며 신청이 10여 곳에 그치는 등 흥행에 실패했습니다.</div>
+<div class="panel">
+<p>윤석열 정부가 기업가치 제고(밸류업) 정책의 하나로 추진했던 지정감사 유예 인센티브가 상장사들의 저조한 참여로 사실상 실패한 것으로 나타났습니다. 금융당국이 회계 지배구조가 우수한 기업에 감사인 자율 선임 기간을 3년 연장해주는 혜택을 내놓았지만, 신청 기업은 10여 곳에 불과했고 최종 선정된 곳은 단 3곳뿐이었습니다. 업계에서는 감사위원회 의무 설치 등 신청 자격이 지나치게 까다롭고, 선정되더라도 매년 보고해야 하는 의무가 부담으로 작용해 차라리 지정감사를 받는 게 낫다는 인식이 확산된 결과로 분석하고 있습니다. 금융당국은 주기적 지정제를 재검토하는 2027년까지는 제도를 유지한다는 방침입니다.</p>
+<a href="https://news.bizwatch.co.kr/article/market/2025/09/19/0030" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">공인회계사법 개정안 발의</button>
+<div class="brief">유동수 국회의원은 공인회계사의 감사·증명 등 고유 업무 범위를 명확히 하여 비자격자의 업무 수행을 엄격히 제한하고, 징계 및 손해배상책임 제도를 합리적으로 개선하는 공인회계사법 개정안을 발의했습니다.</div>
+<div class="panel">
+<p>공인회계사 출신인 유동수 의원이 공인회계사의 직무 범위를 명확히 하는 '공인회계사법 일부개정법률안'을 대표 발의했습니다. 개정안은 회계에 관한 감사, 증명 등 공인회계사의 고유업무를 명시하고, 자격 없는 자가 이를 수행하는 것을 엄격히 제한하는 내용을 담고 있습니다. 또한, 징계로 인한 업무 금지 기간을 다른 전문 자격사와 동일하게 3년으로 조정하고, 회계법인이 손해배상책임을 위해 준비금 적립과 책임보험 가입 중 선택할 수 있도록 했습니다. 유 의원은 이번 개정안이 회계 투명성을 높이고 공인회계사의 공익적 역할을 강화하여 국민 신뢰를 높이는 계기가 될 것으로 기대한다고 밝혔습니다.</p>
+<a href="https://www.joseilbo.com/news/htmls/2025/09/20250918553119.html" target="_blank">원문 보기</a>
+</div>
+
+
+</div>
+
+
+<div id="Tax" class="tabcontent">
+<h2>Tax</h2>
+
+
+<button class="accordion">국정자원 화재 영향으로 지방세 신고·납부기한 연장</button>
+<div class="brief">행정안전부는 국가정보자원관리원의 전산 시스템 장애로 인해 모든 지방세의 신고·납부 기한을 10월 15일까지로 연장한다고 발표했습니다.</div>
+<div class="panel">
+<p>최근 발생한 국가정보자원관리원의 화재로 인한 전산망 장애의 영향으로, 행정안전부는 국민들의 불편을 최소화하기 위해 지방세 신고 및 납부 기한을 일괄적으로 연장하기로 결정했습니다. 이에 따라 9월 29일부터 10월 15일 사이에 기한이 도래하는 취득세와 9월 30일이 납기인 재산세 등의 납부 마감일이 모두 10월 15일로 늦춰졌습니다. 이번 조치는 전산 시스템 복구 지연에 따른 납세자들의 혼란을 방지하고, 안정적인 세금 신고 및 납부를 지원하기 위한 것입니다.</p>
+<a href="https://v.daum.net/v/20250928202249004" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">원가 부풀려 가격 인상한 55개 업체 세무조사 착수</button>
+<div class="brief">국세청은 원재료 가격 상승 등을 빌미로 상품 가격을 과도하게 인상하면서 세금을 탈루한 혐의가 있는 55개 업체에 대해 세무조사에 착수했습니다.</div>
+<div class="panel">
+<p>국세청은 최근 물가 상승 시기에 편승하여 원가를 부풀리는 방식으로 이익을 편취하고 세금을 탈루한 55개 민생 밀접 분야 업체에 대해 세무조사를 시작했다고 2025년 9월 25일 밝혔습니다. 이들 업체는 원재료 가격이 조금 올랐음에도 불구하고 이를 과장하여 제품 가격을 크게 인상하고, 그 과정에서 발생한 부당 이익을 신고하지 않은 혐의를 받고 있습니다. 국세청은 이번 조사를 통해 탈루한 세금을 추징하고, 고물가 시대에 편승한 불공정 탈세 행위에 대해 엄정하게 대응할 방침임을 강조했습니다.</p>
+<a href="https://www.youtube.com/watch?v=fr7WrsNGa_M" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">대법원, 부가가치세 대손세액공제 요건에 관한 기준 제시</button>
+<div class="brief">대법원은 채무자가 파산하여 채권 회수가 불가능해졌다면, 채권 발생 당시 회수 가능성이 있었는지 여부와 관계없이 부가가치세 대손세액공제 요건을 충족한다고 판결했습니다.</div>
+<div class="panel">
+<p>최근 대법원은 공사대금을 받지 못한 시공사가 과세당국의 부가가치세 경정청구 거부 처분에 불복하여 제기한 소송에서 시공사의 손을 들어주었습니다. 과세당국은 시공사가 공사대금보다 다른 대여금을 먼저 변제받기로 약정했다는 이유로 대손세액공제를 거부했으나, 대법원은 채무자의 파산으로 인해 채권 회수가 객관적으로 불가능해진 이상, 과거의 회수 가능성이나 채권 변제의 순서는 공제 요건에 영향을 미치지 않는다고 판단했습니다. 이번 판결은 부가가치세법상 대손세액공제 요건을 법인세법상 대손금 요건과 일관되게 해석하여 납세자의 신뢰를 보호하고 과세관청의 자의적인 법 해석을 경계했다는 점에서 중요한 의미를 가집니다.</p>
+<a href="https://webzine.kicpa.or.kr/news/articleView.html?idxno=1498" target="_blank">원문 보기</a>
+</div>
+
+
+</div>
+
+
+<div id="D&C" class="tabcontent">
+<h2>D&C</h2>
+
+
+<button class="accordion">자본시장 3대 불공정거래행위자에 '1호 과징금' 부과</button>
+<div class="brief">증권선물위원회는 자기주식 취득이라는 미공개 정보를 이용해 부당이득을 챙긴 회사 내부자에게, 새로 도입된 과징금 제도의 첫 사례로 부당이득의 2배에 해당하는 과징금을 부과했습니다.</div>
+<div class="panel">
+<p>증권선물위원회는 자본시장 불공정거래에 대한 과징금 제도가 도입된 이후 처음으로, 미공개 정보를 이용한 회사 내부자에게 4,860만 원의 과징금을 부과했습니다. 이 내부자는 회사의 '자기주식 취득 결정'이라는 호재성 정보가 공개되기 전 배우자 명의로 주식을 매수하여 약 2,430만 원의 부당이득을 얻었습니다. 증선위는 비록 초범이고 부당이득액이 상대적으로 적지만, 자본시장 질서를 바로잡고 투자자 신뢰를 회복하기 위해 법상 최고 한도인 부당이득의 2배를 적용했다고 밝혔습니다. 이번 조치는 장기간 소요되는 형사처벌의 한계를 보완하고 불법 이득을 신속하게 환수하기 위해 도입된 과징금 제도의 첫 적용 사례라는 점에서 의미가 있습니다.</p>
+<a href="https://www.efnews.co.kr/news/articleView.html?idxno=123507" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">딜로이트 안진, AI 기반 내부회계 운영평가 솔루션 개발</button>
+<div class="brief">딜로이트 안진회계법인이 KT&G, 유니드와 협력하여 반복적이고 복잡한 기업의 내부회계관리제도 운영평가를 AI로 자동화하는 솔루션을 개발했으며, 2026년부터 클라우드 기반으로 고도화할 계획입니다.</div>
+<div class="panel">
+<p>딜로이트 안진회계법인이 기업의 내부회계관리제도 운영평가를 AI로 수행하는 'AI 기반 내부회계 운영평가 솔루션'을 개발했습니다. 이 솔루션은 평가 업무를 자동화하여 효율성과 정확성을 높이는 데 초점을 맞추고 있으며, KT&G와 유니드가 파일럿 프로젝트에 참여해 효과를 검증하고 있습니다. 두 회사는 내년 시범 적용을 거쳐 2026년에는 그룹사 전체로 솔루션 도입 확대를 검토 중입니다. 딜로이트 안진은 2026년부터 이 솔루션을 클라우드 기반으로 고도화하여 다국어 지원, 보고서 자동 작성 등 내부회계 업무 전반을 AI가 지원하는 체계를 구축할 계획입니다.</p>
+<a href="https://www.mt.co.kr/stock/2025/09/17/2025091708540574092" target="_blank">원문 보기</a>
+</div>
+
+
+<button class="accordion">삼일PwC, 해외 진출 IT기업 위한 내부통제 인증 서비스 제공</button>
+<div class="brief">삼일PwC는 '리스크 관리 인증센터'를 통해 미국 등 해외 진출을 원하는 국내 IT 기업을 대상으로 미국공인회계사회(AICPA)가 제정한 내부통제 인증(SOC2) 서비스 제공을 본격화합니다.</div>
+<div class="panel">
+<p>삼일PwC가 해외 시장, 특히 미국 진출을 추진하는 국내 IT 및 클라우드 기업들을 위한 내부통제 인증(SOC2) 서비스를 본격적으로 제공한다고 밝혔습니다. SOC2 인증은 미국 기업들이 서비스 계약 시 필수로 요구하는 경우가 많아, 현지 진출을 원하는 국내 기업들의 수요가 계속 증가하고 있습니다. 하지만 많은 기업이 인증 대응에 어려움을 겪어 계약이 지연되는 문제를 겪어왔습니다. 이에 삼일PwC는 축적된 노하우를 바탕으로 SOC2 인증 체계 구축부터 인증 서비스까지 제공하여 국내 기업들의 원활한 해외 사업 확장을 지원할 계획입니다.</p>
+<a href="https://biz.chosun.com/stock/stock_general/2025/09/24/ZR7LON563NDAXPE6NGEWJMLEUY/?utm_source=naver&utm_medium=original&utm_campaign=biz" target="_blank">원문 보기</a>
+</div>
+
+
+</div>
+
+
+</div>
+
+<div id="YIFRS" class="tabcontent">
+<h2>YIFRS</h2>
+
+<button class="accordion">비상장기업 회계감사: 중점심사와 투명성 강화</button>
+<div class="brief">비상장기업은 투자 유치와 시장 신뢰 확보를 위해 금융당국이 지적하는 주요 회계 항목의 투명성을 강화하고 내부회계관리제도를 선제적으로 구축하는 것이 생존과 성장을 위한 핵심 전략이 되었습니다.</div>
+
+<div class="panel">
+  <p>금융당국이 충당부채, 재고자산 등 고질적인 회계 오류가 발생하는 항목을 중심으로 비상장기업에 대한 재무제표 심사를 강화하고 있습니다.</p>
+  <p>이는 사모펀드 투자, 해외 진출 등으로 시장 영향력이 커진 비상장기업에게 상장사 수준의 회계 투명성을 요구하는 시장의 변화를 반영합니다.</p>
+  <p>이에 따라 자산 규모별로 내부회계관리제도 도입이 단계적으로 의무화되고 있으며, 이는 투자자에게 기업의 신뢰도를 증명하는 중요한 기준이 됩니다.</p>
+  <p>결국 비상장기업은 체계적인 문서화, 시스템 투자, 경영진의 인식 개선을 통해 회계 투명성을 확보해야만 투자 유치와 지속 가능한 성장을 이룰 수 있습니다.</p>
+  <a href="https://www.kicpa.or.kr/portal/default/kicpa/gnb/kr_pc/menu05/menu01.page?action=READ&boardId=noti&bltnNo=11750728576668" target="_blank">원문 보기</a>
+</div>
+</div>
+
+<div id="Notice" class="tabcontent">
+  <h2>Notice</h2>
+  <p>안녕하세요. 3분기 결산 및 공시 일정 공유 드립니다.</p>
+  <p>긴 추석 연휴로 인하여 일정에 차질이 없도록 협조 부탁 드립니다.</p>
+  <p>- 결산완료일 : 10월 15일</p>
+  <p>- PKG완료일 : 10월 21일</p>
+  <p>- PKG검토일 with PWC : 10월 22일 ~ 28일</p>
+  <p>- 분기보고서 제출일 : 11월 14일</p>
+    
+</div>
+
+<script>
+function openTab(evt, tabName) {
+    var i, tabcontent, tablinks;
+    tabcontent = document.getElementsByClassName("tabcontent");
+    for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].style.display = "none";
+    }
+    tablinks = document.getElementsByClassName("tablinks");
+    for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+    }
+    document.getElementById(tabName).style.display = "block";
+    evt.currentTarget.className += " active";
+}
+document.addEventListener("DOMContentLoaded", function() {
+    document.getElementsByClassName("tablinks")[0].click();
+    var acc = document.getElementsByClassName("accordion");
+    for (var i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            var panel = this.nextElementSibling.nextElementSibling;
+            if (panel.style.display === "block") {
+                panel.style.display = "none";
+            } else {
+                panel.style.display = "block";
+            }
+        });
+    }
+});
+</script>
+
+</body>
+</html>
